@@ -64,9 +64,6 @@ If you use this dataset or code in your research, please cite our paper:
 
 *Sunkanmi Oluwadare and Jacques Bou Abdo. "An Empirical Measurement and Analysis of Circuit Construction in the Live Tor Network." [Conference/Journal Name, Year].*
 
-## License
-
-This project is licensed under the MIT License - see the LICENSE file for details. (***Suggestion: Add an MIT license file to your repository***)
 
 ## Contact
 

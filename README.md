@@ -4,18 +4,18 @@ This repository contains the dataset and analysis scripts accompanying the paper
 
 ## Overview
 
-This project provides a large-scale, ethically-collected dataset of live Tor circuit construction, offering a high-integrity snapshot of the network's emergent topology. The dataset comprises 88,124 circuits collected over a four-week period in 2025.
+This project provides a large-scale, ethically-collected dataset of live Tor circuit construction, offering a high-integrity snapshot of the network's emergent topology. The dataset comprises 88,124 circuits when combined collected over a four-week period in 2025.
 
 The primary goal is to provide an empirical baseline for understanding Tor's network-layer structure, particularly focusing on:
-* **Relay Role Specialization**: How often do relays serve multiple roles?
 * **Structural Centralization**: How often does a node get selected relays based on bandwidth?
+* * **Relay Role Specialization**: How often do relays serve multiple roles?
 
 ## Dataset
 
-The dataset is provided in three main aggregated CSV files, corresponding to the three measurement periods (DS0, DS1, DS2):
-* `tor_data_0.csv`
-* `tor_data_1.csv`
-* `tor_data_2.csv`
+The dataset is provided in three main excel files, corresponding to the three measurement periods (DS0, DS1, DS2):
+* `tor0dataset.xlsx`
+* `tor1dataset.xlsx`
+* `tor2dataset.xlsx`
 
 Each file contains aggregated statistics for relays observed in the Guard, Middle, and Exit roles.
 
@@ -44,12 +44,12 @@ The original collection script (`timetor.py`) logged circuits row-by-row with th
     pip install pandas numpy matplotlib
     ```
 2.  Place the `strcent.py` script in the same directory as the aggregated CSV dataset files (e.g., `tor_data_0_middles.csv`, `tor_data_0_exits.csv` - *Note: You may need separate files per role or adjust the script to handle combined files*).
-3.  Modify the filenames inside `strcent.py` to match your dataset files.
+3.  Modify the filenames inside `strcent.py` to match the dataset files.
 4.  Run the script from your terminal:
     ```bash
     python strcent.py
     ```
-5.  The script will likely output the calculated Gini coefficients and potentially display or save the Lorenz curve plots.
+5.  The script will output the calculated Gini coefficients and potentially display or save the Lorenz curve plots.
 
 ## Ethical Considerations
 
@@ -68,4 +68,4 @@ If you use this dataset or code in your research, please cite our paper:
 ## Contact
 
 Sunkanmi Oluwadare - [oluwadse@mail.uc.edu](mailto:oluwadse@mail.uc.edu)
-Jacques Bou Abdo - [bouabdjs@ucmail.uc.edu](mailto:bouabdjs@ucmail.uc.edu)
+

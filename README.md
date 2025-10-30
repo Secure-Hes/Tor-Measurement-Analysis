@@ -63,10 +63,7 @@ The original collection script (`timetor.py`) logged circuits row-by-row with th
 
 If you use this dataset or code in your research, please cite our paper:
 
-*Sunkanmi Oluwadare and Jacques Bou Abdo. "An Empirical Measurement and Analysis of Circuit Construction in the Live Tor Network." [Conference/Journal Name, Year].*
+"An Empirical Measurement and Analysis of Circuit Construction in the Live Tor Network." [Conference/Journal Name, Year].*
 
 
-## Contact
-
-Sunkanmi Oluwadare - [oluwadse@mail.uc.edu](mailto:oluwadse@mail.uc.edu)
 

@@ -13,7 +13,7 @@ The primary goal is to provide an empirical baseline for understanding Tor's net
 ...
 ## Dataset
 
-The dataset is provided in three main excel files, corresponding to the three measurement periods (DS0, DS1, DS2):
+The dataset is provided in three main excel files, corresponding to the three measurement VMs (DS0, DS1, DS2):
 * `tor0dataset.xlsx`
 * `tor1dataset.xlsx`
 * `tor2dataset.xlsx`

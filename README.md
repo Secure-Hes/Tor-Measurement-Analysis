@@ -8,7 +8,7 @@ This project provides a large-scale, ethically-collected dataset of live Tor cir
 
 The primary goal is to provide an empirical baseline for understanding Tor's network-layer structure, particularly focusing on:
 * **Structural Centralization**: How often does a node get selected relays based on bandwidth?
-* * **Relay Role Specialization**: How often do relays serve multiple roles?
+* **Relay Role Specialization**: How often do relays serve multiple roles?
 
 ## Dataset
 

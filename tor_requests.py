@@ -8,7 +8,7 @@ proxies = {
     'https': 'socks5h://127.0.0.1:9050'
 }
 
-# Send 100 requests to DuckDuckGo over Tor
+# Send 500 requests to DuckDuckGo over Tor
 for i in range(500):
     try:
         response = requests.get("https://duckduckgo.com", proxies=proxies, timeout=10)

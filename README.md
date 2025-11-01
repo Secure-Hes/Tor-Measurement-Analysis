@@ -4,11 +4,11 @@ This repository contains the dataset and analysis scripts accompanying the paper
 
 ## Overview
 
-This project provides a large-scale, ethically-collected dataset of live Tor circuit construction, offering a high-integrity snapshot of the network's circuit construction process. The dataset comprises 88,124 circuits when combined, collected over a four-week period in 2025.
+This project provides a large-scale, ethically-collected dataset of live Tor circuit construction, offering a high-integrity snapshot of the network's circuit construction process. The dataset comprises 88,121 circuits when combined, collected over a four-week period in 2025.
 
 ...
 The primary goal is to provide an empirical baseline for understanding Tor's network-layer structure, particularly focusing on:
-* **Structural Centralization**: Does the Tor live network follow the bandwidth-weighted selection?
+* **Structural Centralization**: Does the Tor live network follow a bandwidth-weighted selection?
 * **Relay Role Specialization**: How often do relays serve multiple roles?
 ...
 ## Dataset
@@ -36,7 +36,7 @@ The original collection script (`timetor.py`) logged circuits row-by-row with th
 
 * **`timetor.py`**: The Python script used for the original data collection. It uses the `stem` library to connect to a local Tor relay's control port and listen for `CIRC` events, logging details of successfully built 3-hop circuits initiated by the relay itself.
 * **`tor_requests.py`**: A simple Python script using the `requests` library to generate traffic through the local Tor SOCKS proxy. This was used during data collection to ensure the relay actively built circuits.
-* **`strcent.py`**: A Python script using `pandas` and potentially `matplotlib` to perform the traffic concentration analysis presented in the paper, specifically for generating **Lorenz curves** and calculating **Gini coefficients** to quantify inequality in traffic distribution.
+* **`strcent.py`**: The script utilizes Numpy for the calculation, specifically the Trapezoidal function to perform the traffic concentration analysis presented in the paper, specifically for generating **Lorenz curves** and calculating **Gini coefficients** to quantify inequality in traffic distribution.
 
 ## How to Use the Analysis Script (`strcent.py`)
 

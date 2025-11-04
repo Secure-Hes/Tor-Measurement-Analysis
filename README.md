@@ -6,7 +6,7 @@ This repository contains the dataset and analysis scripts accompanying the paper
 
 This project provides a large-scale, ethically-collected dataset of live Tor circuit construction, offering a high-integrity snapshot of the network's circuit construction process. The dataset comprises 88,121 circuits when combined, collected over a four-week period in 2025.
 
-...
+
 The primary goal is to provide an empirical baseline for understanding Tor's network-layer structure, particularly focusing on:
 * **Structural Centralization**: Does the Tor live network follow a bandwidth-weighted selection?
 * **Relay Role Specialization**: How often do relays serve multiple roles?

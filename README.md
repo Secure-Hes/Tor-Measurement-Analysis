@@ -21,12 +21,12 @@ The dataset is provided in three main excel files, corresponding to the three me
 Each file contains aggregated statistics for relays observed in the Guard, Middle, and Exit roles.
 
 **Structure of Aggregated Files:**
-* `fingerprint`: The anonymized relay fingerprint (first 8 characters visible, last 32 masked).
+* `fingerprint`: The masked relay fingerprint (some disorganized characters visible, others masked).
 * `count`: The total number of times the relay was observed in that specific role.
 * `weight`: The consensus bandwidth weight assigned to the relay.
 
-**Anonymization**:
-To protect relay privacy, the last 32 characters of each relay fingerprint have been masked with asterisks (`*`). IP addresses collected during the initial measurement were used *only* for immediate analysis (if applicable) and are *not* included in the published dataset.
+**Masking**:
+To protect relay privacy, some characters of each relay fingerprint have been masked with asterisks (`*`) and also disorganized. IP addresses collected during the initial measurement were used *only* for immediate analysis (if applicable) and are *not* included in the published dataset.
 
 **Raw Data Format (Not Published):**
 The original collection script (`timetor.py`) logged circuits row-by-row with the following structure (IPs and full fingerprints are masked in published aggregated data):
@@ -57,13 +57,13 @@ The original collection script (`timetor.py`) logged circuits row-by-row with th
 * **Non-Exit Relays**: Data was collected *only* from relays configured with `ExitPolicy reject *:*`. No user application data was decrypted or observed.
 * **Public Metadata**: Only publicly available relay information (fingerprints, weights) was logged.
 * **Passive Observation**: No active probing or network disruption occurred.
-* **Data Anonymization**: Published data masks relay fingerprints.
+* **Data Masking**: Published data masks relay fingerprints by disorganizing characters even though relays are public on Tor metrics.
 
 ## Citation
 
 If you use this dataset or code in your research, please cite our paper:
 
-"An Empirical Measurement and Analysis of Circuit Construction in the Live Tor Network." [Conference/Journal Name, Year].*
+"An Empirical Measurement and Analysis of Circuit Construction in the Live Tor Network." [DOI: 10.22541/au.176193738.82435320/v1].*
 
 
 

@@ -1,69 +1,77 @@
-# Tor-Measurement-Analysis
+# Tor Measurement Analysis
 
-This repository contains the dataset and analysis scripts accompanying the paper: **"An Empirical Measurement and Analysis of Circuit Construction in the Live Tor Network"**.
+Research artifacts accompanying **An Empirical Measurement and Analysis of Circuit Construction in the Live Tor Network**.
 
-## Overview
+[Research preprint (DOI)](https://doi.org/10.22541/au.176193738.82435320/v1)
 
-This project provides a large-scale, ethically-collected dataset of live Tor circuit construction, offering a high-integrity snapshot of the network's circuit construction process. The dataset comprises 88,121 circuits when combined, collected over a four-week period in 2025.
+## Research overview
 
+This project investigates how Tor selects relays when constructing circuits, with an emphasis on the relationship between advertised bandwidth weights and observed relay selections. The original repository documentation reports 88,121 circuits collected across three measurement environments over four weeks in 2025. The public artifacts contain aggregated observations rather than the original circuit event logs.
 
-The primary goal is to provide an empirical baseline for understanding Tor's network-layer structure, particularly focusing on:
-* **Structural Centralization**: Does the Tor live network follow a bandwidth-weighted selection?
-* **Relay Role Specialization**: How often do relays serve multiple roles?
-...
-## Dataset
+The research examines:
 
-The dataset is provided in three main excel files, corresponding to the three measurement VMs (DS0, DS1, DS2):
-* `tor0dataset.xlsx`
-* `tor1dataset.xlsx`
-* `tor2dataset.xlsx`
+* Structural concentration of relay selections.
+* Differences between guard, middle and exit positions.
+* The relationship between bandwidth weights and selection frequency.
+* Inequality in observed selections using Lorenz curves and Gini coefficients.
 
-Each file contains aggregated statistics for relays observed in the Guard, Middle, and Exit roles.
+## Repository contents
 
-**Structure of Aggregated Files:**
-* `fingerprint`: The masked relay fingerprint (some disorganized characters visible, others masked).
-* `count`: The total number of times the relay was observed in that specific role.
-* `weight`: The consensus bandwidth weight assigned to the relay.
+| Artifact | Purpose |
+| :--- | :--- |
+| `tor0datset.xlsx` | Aggregated measurements from environment DS0 |
+| `tor1dataset.xlsx` | Aggregated measurements from environment DS1 |
+| `tor2dataset.xlsx` | Aggregated measurements from environment DS2 |
+| `strcent.py` | Original concentration analysis and Lorenz curve script |
+| `timetor.py` | Original Tor control port measurement script |
+| `tor_requests.py` | Original traffic generation script |
+| `reproduce.py` | Supplemental offline concentration analysis |
+| `requirements-analysis.txt` | Dependencies for the supplemental analysis |
+| `tests/test_reproduce.py` | Synthetic workbook and mathematical regression tests |
 
-**Masking**:
-To protect relay privacy, some characters of each relay fingerprint have been masked with asterisks (`*`) and also disorganized. IP addresses collected during the initial measurement were used *only* for immediate analysis (if applicable) and are *not* included in the published dataset.
+## Reproduce the offline analysis
 
-**Raw Data Format (Not Published):**
-The original collection script (`timetor.py`) logged circuits row-by-row with the following structure (IPs and full fingerprints are masked in published aggregated data):
-`timestamp, circuit_id, guard_fingerprint, guard_ip, guard_weight, middle_fingerprint, middle_ip, middle_weight, exit_fingerprint, exit_ip, exit_weight`
+The supplemental workflow analyzes local Excel workbooks. It requires no connection to the Tor network, no control port and no live traffic generation.
 
-## Scripts
+From the repository directory:
 
-* **`timetor.py`**: The Python script used for the original data collection. It uses the `stem` library to connect to a local Tor relay's control port and listen for `CIRC` events, logging details of successfully built 3-hop circuits initiated by the relay itself.
-* **`tor_requests.py`**: A simple Python script using the `requests` library to generate traffic through the local Tor SOCKS proxy. This was used during data collection to ensure the relay actively built circuits.
-* **`strcent.py`**: The script utilizes Numpy for the calculation, specifically the Trapezoidal function to perform the traffic concentration analysis presented in the paper, specifically for generating **Lorenz curves** and calculating **Gini coefficients** to quantify inequality in traffic distribution.
+```bash
+python -m venv .venv
+python -m pip install -r requirements-analysis.txt
+python reproduce.py --output metrics.csv
+python -m unittest discover -s tests -v
+```
 
-## How to Use the Analysis Script (`strcent.py`)
+Activate the virtual environment after creating it, or use its Python executable for the remaining commands. The default input filenames match the three workbooks in this repository. To analyze a particular workbook:
 
-1.  Ensure you have Python 3 and the necessary libraries installed (likely `pandas`, `numpy`, `matplotlib`). You can usually install them with:
-    ```bash
-    pip install pandas numpy matplotlib
-    ```
-2.  Place the `strcent.py` script in the same directory as the aggregated CSV dataset files (e.g., `tor_data_0_middles.csv`, `tor_data_0_exits.csv` - *Note: You may need separate files per role or adjust the script to handle combined files*).
-3.  Modify the filenames inside `strcent.py` to match the dataset files.
-4.  Run the script from your terminal:
-    ```bash
-    python strcent.py
-    ```
-5.  The script will output the calculated Gini coefficients and potentially display or save the Lorenz curve plots.
+```bash
+python reproduce.py tor0datset.xlsx --output ds0_metrics.csv
+```
 
-## Ethical Considerations
+The output contains one row per workbook and relay role, including observed row count, excluded row count, total selections, Gini coefficient, and the share of selections attributed to the top 1%, 5%, 10% and 20% of observations ranked by bandwidth weight. Shares are fractions from 0 to 1. Percentile group sizes are rounded up; ties retain workbook order.
 
-* **Non-Exit Relays**: Data was collected *only* from relays configured with `ExitPolicy reject *:*`. No user application data was decrypted or observed.
-* **Public Metadata**: Only publicly available relay information (fingerprints, weights) was logged.
-* **Passive Observation**: No active probing or network disruption occurred.
-* **Data Masking**: Published data masks relay fingerprints by disorganizing characters even though relays are public on Tor metrics.
+The supplemental implementation uses the finite sample Gini formula for nonnegative counts with positive total. The original Lorenz script omits the origin from its cumulative curve and uses a different integration grid; its results are therefore not assumed to match this supplemental calculation. The original scripts and dataset remain unchanged. Regression tests cover the formula, input schema and an artificial Excel workbook. The supplemental workflow has not yet been validated against the three published workbooks.
+
+## Dataset and interpretation
+
+The original analysis script expects a worksheet with these columns after pandas resolves repeated count headers:
+
+| Relay role | Fingerprint | Count | Weight |
+| :--- | :--- | :--- | :--- |
+| Guard | `guard_fingerprint` | `count` | `guard_weight` |
+| Middle | `middle_fingerprint` | `count.1` | `middle_weight` |
+| Exit | `exit_fingerprint` | `count.2` | `exit_weight` |
+
+The supplemental analysis excludes rows with missing fingerprints, invalid numeric values, nonpositive counts or nonpositive weights. It reports observed rows rather than asserting that masked identifiers uniquely identify relays. It computes concentration among valid observed rows, not across every eligible relay in the Tor network. No attempt is made to reconstruct relay identities or combine observations across workbooks.
+
+The original measurement script listens for local `BUILT` circuit events and records information for the first three positions in paths of at least three relays. The position labels follow the original analysis convention; the script does not independently filter every circuit purpose.
+
+## Research ethics and data availability
+
+The original study documentation states that measurements used nonexit relays, public relay metadata and no decrypted user application data. The published aggregates mask and obscure relay fingerprints and omit IP addresses. Original circuit event logs are not included. The offline workflow reads only the published workbooks and reports aggregate metrics.
 
 ## Citation
 
-If you use this dataset or code in your research, please cite our paper:
+If you use these research artifacts, please cite:
 
-"An Empirical Measurement and Analysis of Circuit Construction in the Live Tor Network." [DOI: 10.22541/au.176193738.82435320/v1].*
-
-
-
+**An Empirical Measurement and Analysis of Circuit Construction in the Live Tor Network.** DOI: [10.22541/au.176193738.82435320/v1](https://doi.org/10.22541/au.176193738.82435320/v1).
